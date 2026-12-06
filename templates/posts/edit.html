@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Team - TemuTim</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f6fc;
+            color: #29243b;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #7254c7;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #554b69;
+            margin-left: 24px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .form-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #e05b75;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ddd8e9;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #8565d6;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #f0edf7;
+            color: #625778;
+        }
+
+        .submit-btn {
+            background: #7254c7;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #5e40b4;
+        }
+
+        @media (max-width: 600px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TemuTim</div>
+        <div>
+            <a href="browse.html">Explore</a>
+            <a href="#">My Team</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Edit Your Team Post</h1>
+            <p>Update your competition information and the teammates you are looking for.</p>
+        </div>
+
+        <form class="form-card" id="editForm">
+
+            <div class="form-group">
+                <label for="competition_name">
+                    Competition Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="competition_name"
+                    name="competition_name"
+                    value="UI/UX Design Competition 2026"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="organizer">Organizer</label>
+                <input
+                    type="text"
+                    id="organizer"
+                    name="organizer"
+                    value="Universitas Indonesia"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">
+                    Competition Category <span class="required">*</span>
+                </label>
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <!-- Fixed category options will be added here -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    Competition Description <span class="required">*</span>
+                </label>
+                <textarea
+                    id="description"
+                    name="description"
+                    required
+                >We are looking for teammates interested in UI/UX design and technology to participate in this competition.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="info_link">Competition Information Link</label>
+                <input
+                    type="url"
+                    id="info_link"
+                    name="info_link"
+                    value="https://example.com"
+                >
+            </div>
+
+            <div class="two-columns">
+
+                <div class="form-group">
+                    <label for="deadline">
+                        Registration Deadline <span class="required">*</span>
+                    </label>
+                    <input
+                        type="date"
+                        id="deadline"
+                        name="deadline"
+                        value="2026-12-20"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="slots_needed">
+                        Members Needed <span class="required">*</span>
+                    </label>
+                    <input
+                        type="number"
+                        id="slots_needed"
+                        name="slots_needed"
+                        min="1"
+                        value="2"
+                        required
+                    >
+                    <p class="hint">
+                        Enter the number of additional teammates needed.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="wanted_skills">Skills Needed</label>
+                <select id="wanted_skills" name="wanted_skills" multiple>
+                    <!-- Skills will be loaded from the database -->
+                </select>
+                <p class="hint">You can select multiple skills.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="wanted_faculties">Preferred Faculties</label>
+                <select id="wanted_faculties" name="wanted_faculties" multiple>
+                    <!-- Fixed faculty options will be added here -->
+                </select>
+                <p class="hint">You can select multiple faculties.</p>
+            </div>
+
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="window.location.href='browse.html'"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script>
+        document.getElementById("editForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            alert("Your changes are ready! Database integration will be added later.");
+        });
+    </script>
+
+</body>
+</html>
