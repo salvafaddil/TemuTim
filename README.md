@@ -105,7 +105,7 @@ TemuTim is a competition teammate finder web application for Universitas Indones
 | :------------------------ | :------------------------------------------------------------------ | :--------------------------------------------- |
 | Salva Faddil Rinaldi      | [salvafaddil](https://github.com/salvafaddil)                       | Foundation, authentication, and profile        |
 | Iman Riza Wiramdhan       | [rizawiramdhan25-glitch](https://github.com/rizawiramdhan25-glitch) | Team posts, browse and filter, and sample data |
-| Keyla Batti Putri Anggoro | TBD                                                                 | Join requests, My Team, and landing page       |
+| Keyla Batti Putri Anggoro | [keyb22](https://github.com/keyb22)                                 | Join requests, My Team, and landing page       |
 
 ## Checkpoint Status
 
