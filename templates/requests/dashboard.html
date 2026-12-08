@@ -32,7 +32,7 @@
                                     {{ 'Open' if post.status == 'open' else 'Closed' }}
                                 </span>
                                 <div class="small text-muted mt-1">
-                                    Penyelenggara: {{ post.organizer }} &bull; Sisa Slot: <strong>{{ post.slots_remaining }} / {{ post.members_needed }}</strong>
+                                    Penyelenggara: {{ post.organizer }} &bull; Sisa Slot: <strong>{{ post.slots_remaining() }} / {{ post.slots_needed }}</strong>
                                 </div>
                             </div>
                             <a href="{{ url_for('posts.edit_post', post_id=post.id) }}" class="btn btn-sm btn-outline-secondary">
@@ -60,7 +60,7 @@
                                             {% for req in post.join_requests %}
                                             <tr>
                                                 <td>
-                                                    <a href="{{ url_for('profile.view_profile', user_id=req.applicant.id) }}" class="fw-semibold text-decoration-none">
+                                                    <a href="{{ url_for('profile.view_profile', id=req.applicant.id) }}" class="fw-semibold text-decoration-none">
                                                         {{ req.applicant.name }}
                                                     </a>
                                                 </td>
@@ -95,7 +95,7 @@
                                                         <form action="{{ url_for('requests.respond_join_request', request_id=req.id) }}" method="POST" class="d-inline">
                                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                                             <input type="hidden" name="next" value="{{ url_for('requests.dashboard') }}">
-                                                            <button type="submit" name="action" value="accept" class="btn btn-sm btn-success" {% if post.slots_remaining <= 0 %}disabled{% endif %}>
+                                                            <button type="submit" name="action" value="accept" class="btn btn-sm btn-success" {% if post.slots_remaining() <= 0 %}disabled{% endif %}>
                                                                 Accept
                                                             </button>
                                                             <button type="submit" name="action" value="reject" class="btn btn-sm btn-outline-danger">
@@ -152,6 +152,6 @@
                             </div>
 
                             <p class="small text-muted mb-2">
-                                Ketua Tim: <strong>{{ req.post.owner.name }}</strong> ({{ req.post.owner.faculty or 'UI' }})
-                            </p>
-
+                                Ketua Tim:
+                                <a href="{{ url_for('profile.view_profile', id=req.post.owner.id) }}" class="fw-semibold text-decoration-none">
+                                    {{ req.post.owner.name }}

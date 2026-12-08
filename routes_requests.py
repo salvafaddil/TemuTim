@@ -4,6 +4,11 @@ from extensions import db
 from models import TeamPost, JoinRequest
 
 bp = Blueprint("requests", __name__)
+@bp.route("/")
+def index():
+    if current_user.is_authenticated:
+        return redirect(url_for("requests.dashboard"))
+    return render_template("requests/landing.html")
 
 
 @bp.route("/dashboard", methods=["GET"])
