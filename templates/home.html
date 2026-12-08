@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block title %}TemuTim | Find Your Team{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <span class="hero-label">
+            <span class="status-dot"></span>
+            YOUR NEXT OPPORTUNITY STARTS HERE
+          </span>
+
+          <h1>
+            Great ideas need
+            <span class="gradient-text">great teams.</span>
+          </h1>
+
+          <p class="hero-description">
+            Temukan teman satu tim, bangun kolaborasi,
+            dan wujudkan ide hebatmu melalui berbagai
+            kompetisi bersama mahasiswa lainnya.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="/register" class="btn btn-purple btn-lg">
+              Find Your Team <span aria-hidden="true">→</span>
+            </a>
+            <a href="/login" class="btn btn-glass btn-lg">
+              I Already Have an Account
+            </a>
+          </div>
+
+          <div class="hero-note mt-4">
+            <span>✦</span> Discover. Connect. Compete.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-orb orb-one"></div>
+          <div class="hero-orb orb-two"></div>
+
+          <div class="hero-art glass-panel">
+            <div class="art-top">
+              <span class="art-dot"></span>
+              <span class="art-dot"></span>
+              <span class="art-dot"></span>
+              <span class="ms-auto art-caption">TEAMWORK SPACE</span>
+            </div>
+
+            <div class="art-illustration">
+              <div class="illustration-icon">
+                <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="90" cy="74" r="62" fill="#E9DDFF"/>
+                  <path d="M35 115C35 94 51 82 70 82H110C129 82 145 94 145 115V126H35V115Z" fill="#8B68D8"/>
+                  <circle cx="65" cy="54" r="19" fill="#F0B9A0"/>
+                  <circle cx="115" cy="54" r="19" fill="#D9957C"/>
+                  <path d="M45 51C45 32 56 22 68 22C81 22 88 34 85 48C76 39 62 39 45 51Z" fill="#49336E"/>
+                  <path d="M95 48C91 31 103 21 117 23C130 25 139 37 135 53C124 42 111 40 95 48Z" fill="#49336E"/>
+                  <path d="M73 84L90 105L107 84" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="68" y="102" width="44" height="29" rx="6" fill="#D8C5FF"/>
+                  <path d="M79 114H101M79 121H95" stroke="#7951D5" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Better Together</h3>
+              <p>Every great achievement begins with collaboration.</p>
+            </div>
+          </div>
+
+          <div class="floating-card floating-top">
+            <span class="floating-icon">✦</span>
+            <div>
+              <strong>Find your people</strong>
+              <small>Connect with students</small>
+            </div>
+          </div>
+
+          <div class="floating-card floating-bottom">
+            <span class="floating-icon">✓</span>
+            <div>
+              <strong>Build your team</strong>
+              <small>Make ideas happen</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="container">
+    <div class="section-heading text-center">
+      <span class="section-label">HOW IT WORKS</span>
+      <h2>Your journey starts with <span class="gradient-text">three steps.</span></h2>
+      <p>Finding the right teammates has never been this simple.</p>
+    </div>
+
+    <div class="row g-4 mt-3">
+      <div class="col-md-4">
+        <div class="step-card glass-panel">
+          <div class="step-number">01</div>
+          <div class="step-icon"><span>⌕</span></div>
+          <h4>Discover</h4>
+          <p>Explore competition opportunities that match your interests and goals.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step-card glass-panel">
+          <div class="step-number">02</div>
+          <div class="step-icon"><span>♧</span></div>
+          <h4>Connect</h4>
+          <p>Find students with the skills and backgrounds your team needs.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step-card glass-panel">
+          <div class="step-number">03</div>
+          <div class="step-icon"><span>✧</span></div>
+          <h4>Compete</h4>
+          <p>Build your team and take the next step toward your goals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-panel glass-panel text-center">
+      <span class="section-label">YOUR TEAM IS WAITING</span>
+      <h2>Ready to make something <span class="gradient-text">great?</span></h2>
+      <p>Start discovering opportunities and meet your future teammates.</p>
+      <a href="/register" class="btn btn-purple btn-lg">Get Started Today →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
