@@ -1,308 +1,487 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Team - TemuTim</title>
+{% extends "base.html" %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+{% block title %}Create Team | TemuTim{% endblock %}
 
-        body {
-            background: #f7f6fc;
-            color: #29243b;
-        }
+{% block head %}
+<style>
+    body {
+        background: #f7f6fc;
+        color: #29243b;
+    }
 
-        .navbar {
-            background: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #eee;
-        }
+    .form-container {
+        max-width: 850px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #7254c7;
-        }
+    .heading {
+        margin-bottom: 28px;
+    }
 
-        .navbar a {
-            text-decoration: none;
-            color: #554b69;
-            margin-left: 24px;
-        }
+    .heading h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
 
-        .container {
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
+    .heading p {
+        color: #777;
+    }
 
-        .heading {
-            margin-bottom: 28px;
-        }
+    .form-card {
+        background: white;
+        padding: 32px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
 
-        .heading h1 {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
+    .form-group {
+        margin-bottom: 22px;
+    }
 
-        .heading p {
-            color: #777;
+    .form-group > label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 9px;
+    }
+
+    .required {
+        color: #e05b75;
+    }
+
+    .form-control,
+    .form-select {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #ddd8e9;
+        border-radius: 9px;
+        font-size: 14px;
+        color: #29243b;
+        background-color: white;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #8565d6;
+        box-shadow: 0 0 0 0.15rem rgba(114,84,199,0.15);
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .hint {
+        color: #888;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .button-group {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .button-group button,
+    .button-group a {
+        padding: 13px 22px;
+        border: none;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .cancel-btn {
+        background: #f0edf7;
+        color: #625778;
+    }
+
+    .submit-btn {
+        background: #7254c7;
+        color: white;
+    }
+
+    .submit-btn:hover {
+        background: #5e40b4;
+        color: white;
+    }
+
+    .multi-dropdown {
+        width: 100%;
+    }
+
+    .multi-dropdown .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        color: #29243b;
+        border: 1px solid #ddd8e9;
+        padding: 13px 14px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .multi-dropdown .dropdown-toggle:hover,
+    .multi-dropdown .dropdown-toggle:focus {
+        background: white;
+        color: #29243b;
+        border-color: #8565d6;
+    }
+
+    .multi-dropdown .dropdown-menu {
+        width: 100%;
+        max-height: 230px;
+        overflow-y: auto;
+        padding: 12px;
+        border: 1px solid #ddd8e9;
+        border-radius: 9px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .multi-dropdown .form-check {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 5px;
+        margin: 0;
+    }
+
+    .multi-dropdown .form-check-input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .multi-dropdown .form-check-label {
+        margin: 0;
+        font-weight: normal;
+        cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+        .two-columns {
+            grid-template-columns: 1fr;
         }
 
         .form-card {
-            background: white;
-            padding: 32px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            padding: 22px;
         }
+    }
+</style>
+{% endblock %}
 
-        .form-group {
-            margin-bottom: 22px;
-        }
+{% block content %}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 9px;
-        }
+<main class="form-container">
 
-        .required {
-            color: #e05b75;
-        }
+    <div class="heading">
+        <h1>Create Your Team</h1>
+        <p>Find the right teammates and start building something great together.</p>
+    </div>
 
-        input, select, textarea {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #ddd8e9;
-            border-radius: 9px;
-            font-size: 14px;
-            outline: none;
-            background: white;
-        }
+    <form
+        class="form-card"
+        method="POST"
+        action="{{ url_for('posts.create_post') }}"
+    >
 
-        input:focus, select:focus, textarea:focus {
-            border-color: #8565d6;
-        }
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
+        <!-- Competition Name -->
+        <div class="form-group">
+            <label for="competition_name">
+                Competition Name <span class="required">*</span>
+            </label>
 
-        .hint {
-            color: #888;
-            font-size: 12px;
-            margin-top: 7px;
-        }
-
-        .two-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        .button-group {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        button {
-            padding: 13px 22px;
-            border: none;
-            border-radius: 9px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .cancel-btn {
-            background: #f0edf7;
-            color: #625778;
-        }
-
-        .submit-btn {
-            background: #7254c7;
-            color: white;
-        }
-
-        .submit-btn:hover {
-            background: #5e40b4;
-        }
-
-        @media (max-width: 600px) {
-            .two-columns {
-                grid-template-columns: 1fr;
-            }
-
-            .form-card {
-                padding: 22px;
-            }
-
-            .navbar {
-                padding: 18px 5%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <nav class="navbar">
-        <div class="logo">TemuTim</div>
-        <div>
-            <a href="browse.html">Explore</a>
-            <a href="#">My Team</a>
-        </div>
-    </nav>
-
-    <main class="container">
-
-        <div class="heading">
-            <h1>Create Your Team</h1>
-            <p>Find the right teammates and start building something great together.</p>
+            <input
+                type="text"
+                id="competition_name"
+                name="competition_name"
+                class="form-control"
+                placeholder="Enter competition name"
+                value="{{ request.form.get('competition_name', '') }}"
+                maxlength="150"
+                required
+            >
         </div>
 
-        <form class="form-card" id="createForm">
+        <!-- Organizer -->
+        <div class="form-group">
+            <label for="organizer">Organizer</label>
+
+            <input
+                type="text"
+                id="organizer"
+                name="organizer"
+                class="form-control"
+                placeholder="Enter organizer name"
+                value="{{ request.form.get('organizer', '') }}"
+                maxlength="150"
+            >
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+            <label for="category">
+                Competition Category <span class="required">*</span>
+            </label>
+
+            <select
+                id="category"
+                name="category"
+                class="form-select"
+                required
+            >
+                <option value="">Select a category</option>
+
+                {% for category in categories %}
+                <option
+                    value="{{ category }}"
+                    {% if request.form.get('category', '') == category %}selected{% endif %}
+                >
+                    {{ category }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label for="description">
+                Competition Description <span class="required">*</span>
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                class="form-control"
+                placeholder="Describe the competition, your team idea, and the teammates you are looking for..."
+                required
+            >{{ request.form.get('description', '') }}</textarea>
+        </div>
+
+        <!-- Information Link -->
+        <div class="form-group">
+            <label for="info_link">Competition Information Link</label>
+
+            <input
+                type="url"
+                id="info_link"
+                name="info_link"
+                class="form-control"
+                placeholder="https://example.com"
+                value="{{ request.form.get('info_link', '') }}"
+            >
+        </div>
+
+        <!-- Deadline and Members -->
+        <div class="two-columns">
 
             <div class="form-group">
-                <label for="competition_name">
-                    Competition Name <span class="required">*</span>
+                <label for="deadline">
+                    Registration Deadline <span class="required">*</span>
                 </label>
+
                 <input
-                    type="text"
-                    id="competition_name"
-                    name="competition_name"
-                    placeholder="Enter competition name"
+                    type="date"
+                    id="deadline"
+                    name="deadline"
+                    class="form-control"
+                    value="{{ request.form.get('deadline', '') }}"
                     required
                 >
             </div>
 
             <div class="form-group">
-                <label for="organizer">Organizer</label>
+                <label for="slots_needed">
+                    Members Needed <span class="required">*</span>
+                </label>
+
                 <input
-                    type="text"
-                    id="organizer"
-                    name="organizer"
-                    placeholder="Enter organizer name"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="category">
-                    Competition Category <span class="required">*</span>
-                </label>
-                <select id="category" name="category" required>
-                    <option value="">Select a category</option>
-                    <!-- Fixed category options will be added here -->
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="description">
-                    Competition Description <span class="required">*</span>
-                </label>
-                <textarea
-                    id="description"
-                    name="description"
-                    placeholder="Describe the competition, your team idea, and the teammates you are looking for..."
+                    type="number"
+                    id="slots_needed"
+                    name="slots_needed"
+                    class="form-control"
+                    min="1"
+                    value="{{ request.form.get('slots_needed', '1') }}"
                     required
-                ></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="info_link">Competition Information Link</label>
-                <input
-                    type="url"
-                    id="info_link"
-                    name="info_link"
-                    placeholder="https://example.com"
                 >
+
+                <p class="hint">
+                    Enter the number of additional teammates needed.
+                </p>
             </div>
 
-            <div class="two-columns">
+        </div>
 
-                <div class="form-group">
-                    <label for="deadline">
-                        Registration Deadline <span class="required">*</span>
-                    </label>
-                    <input
-                        type="date"
-                        id="deadline"
-                        name="deadline"
-                        required
-                    >
-                </div>
+        <!-- Skills Needed -->
+        <div class="form-group">
+            <label>Skills Needed</label>
 
-                <div class="form-group">
-                    <label for="slots_needed">
-                        Members Needed <span class="required">*</span>
-                    </label>
-                    <input
-                        type="number"
-                        id="slots_needed"
-                        name="slots_needed"
-                        min="1"
-                        value="1"
-                        required
-                    >
-                    <p class="hint">Enter the number of additional teammates needed.</p>
-                </div>
+            <div class="dropdown multi-dropdown">
 
-            </div>
-
-            <div class="form-group">
-                <label for="wanted_skills">Skills Needed</label>
-                <select id="wanted_skills" name="wanted_skills" multiple>
-                    <!-- Skills will be loaded from the database -->
-                </select>
-                <p class="hint">You can select multiple skills.</p>
-            </div>
-
-            <div class="form-group">
-                <label for="wanted_faculties">Preferred Faculties</label>
-                <select id="wanted_faculties" name="wanted_faculties" multiple>
-                    <!-- Fixed faculty options will be added here -->
-                </select>
-                <p class="hint">You can select multiple faculties.</p>
-            </div>
-
-            <div class="button-group">
                 <button
+                    class="dropdown-toggle"
                     type="button"
-                    class="cancel-btn"
-                    onclick="window.location.href='browse.html'"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
                 >
-                    Cancel
+                    <span id="skillsLabel">Select Skills</span>
+                    <span>▾</span>
                 </button>
 
-                <button type="submit" class="submit-btn">
-                    Create Team Post
-                </button>
+                <div class="dropdown-menu">
+
+                    {% for skill in skills %}
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input skill-checkbox"
+                            type="checkbox"
+                            name="wanted_skills"
+                            value="{{ skill.id }}"
+                            id="skill{{ skill.id }}"
+                            {% if skill.id|string in request.form.getlist('wanted_skills') %}checked{% endif %}
+                        >
+
+                        <label
+                            class="form-check-label"
+                            for="skill{{ skill.id }}"
+                        >
+                            {{ skill.name }}
+                        </label>
+
+                    </div>
+                    {% endfor %}
+
+                </div>
             </div>
 
-        </form>
+            <p class="hint">
+                Select one or more skills required for this competition.
+            </p>
+        </div>
 
-    </main>
+        <!-- Preferred Faculties -->
+        <div class="form-group">
+            <label>Preferred Faculties</label>
 
-    <script>
-        document.getElementById("createForm").addEventListener("submit", function(event) {
-            event.preventDefault();
+            <div class="dropdown multi-dropdown">
 
-            alert("Your form is ready! Database integration will be added later.");
+                <button
+                    class="dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                >
+                    <span id="facultiesLabel">Select Faculties</span>
+                    <span>▾</span>
+                </button>
+
+                <div class="dropdown-menu">
+
+                    {% for faculty in faculties %}
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input faculty-checkbox"
+                            type="checkbox"
+                            name="wanted_faculties"
+                            value="{{ faculty }}"
+                            id="faculty{{ loop.index }}"
+                            {% if faculty in request.form.getlist('wanted_faculties') %}checked{% endif %}
+                        >
+
+                        <label
+                            class="form-check-label"
+                            for="faculty{{ loop.index }}"
+                        >
+                            {{ faculty }}
+                        </label>
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <p class="hint">
+                Select preferred faculties. Leave empty for all faculties.
+            </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+
+            <a
+                href="{{ url_for('posts.browse_posts') }}"
+                class="cancel-btn"
+            >
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                Create Team Post
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function updateDropdownLabel(checkboxClass, labelId, defaultText) {
+        const checkboxes = document.querySelectorAll("." + checkboxClass);
+        const label = document.getElementById(labelId);
+
+        const selected = Array.from(checkboxes)
+            .filter(checkbox => checkbox.checked)
+            .map(checkbox => {
+                return checkbox.parentElement.querySelector("label").textContent.trim();
+            });
+
+        if (selected.length === 0) {
+            label.textContent = defaultText;
+        } else if (selected.length <= 2) {
+            label.textContent = selected.join(", ");
+        } else {
+            label.textContent = selected.length + " selected";
+        }
+    }
+
+    function setupDropdown(checkboxClass, labelId, defaultText) {
+        const checkboxes = document.querySelectorAll("." + checkboxClass);
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener("change", function() {
+                updateDropdownLabel(checkboxClass, labelId, defaultText);
+            });
         });
-    </script>
 
-</body>
-</html>
+        updateDropdownLabel(checkboxClass, labelId, defaultText);
+    }
+
+    setupDropdown("skill-checkbox", "skillsLabel", "Select Skills");
+    setupDropdown("faculty-checkbox", "facultiesLabel", "Select Faculties");
+</script>
+{% endblock %}

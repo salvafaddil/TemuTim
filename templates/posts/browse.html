@@ -1,362 +1,236 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Competition | TemuTim</title>
+{% extends "base.html" %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+{% block title %}Explore Competition | TemuTim{% endblock %}
 
-    <style>
-        body {
-            background: #faf9ff;
-            font-family: Arial, sans-serif;
-            color: #252333;
-        }
+{% block head %}
+<style>
+    body {
+        background: #faf9ff;
+        color: #252333;
+    }
 
-        .navbar {
-            background: white;
-            border-bottom: 1px solid #eee;
-            padding: 15px 35px;
-        }
+    .hero {
+        background: linear-gradient(120deg, #eee5ff, #f8f4ff);
+        border-radius: 18px;
+        padding: 30px;
+        margin: 10px 0 20px;
+    }
 
-        .brand {
-            color: #6429d9;
-            font-size: 23px;
-            font-weight: bold;
-        }
+    .hero h1 {
+        font-size: 30px;
+        font-weight: bold;
+    }
 
-        .hero {
-            background: linear-gradient(120deg, #eee5ff, #f8f4ff);
-            border-radius: 18px;
-            padding: 30px;
-            margin: 30px 0 20px;
-        }
+    .filter-box, .post-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 15px;
+        padding: 20px;
+    }
 
-        .hero h1 {
-            font-size: 30px;
-            font-weight: bold;
-        }
+    .post-card {
+        margin-bottom: 15px;
+        transition: 0.2s;
+    }
 
-        .filter-box, .post-card, .detail-box {
-            background: white;
-            border: 1px solid #eee;
-            border-radius: 15px;
-            padding: 20px;
-        }
+    .post-card:hover {
+        border-color: #7139e5;
+        transform: translateY(-3px);
+    }
 
-        .post-card {
-            cursor: pointer;
-            transition: 0.2s;
-            margin-bottom: 15px;
-        }
+    .tag {
+        display: inline-block;
+        background: #f0eaff;
+        color: #6429d9;
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        margin: 3px;
+    }
 
-        .post-card:hover {
-            border-color: #7139e5;
-            transform: translateY(-3px);
-        }
+    .btn-purple {
+        background: #6429d9;
+        color: white;
+        border-radius: 20px;
+        padding: 9px 20px;
+    }
 
-        .tag {
-            display: inline-block;
-            background: #f0eaff;
-            color: #6429d9;
-            border-radius: 20px;
-            padding: 5px 12px;
-            font-size: 12px;
-            margin: 3px;
-        }
+    .btn-purple:hover {
+        background: #4f1db5;
+        color: white;
+    }
 
-        .btn-purple {
-            background: #6429d9;
-            color: white;
-            border-radius: 20px;
-            padding: 9px 20px;
-        }
+    .muted {
+        color: #888;
+        font-size: 13px;
+    }
+</style>
+{% endblock %}
 
-        .btn-purple:hover {
-            background: #4f1db5;
-            color: white;
-        }
+{% block content %}
 
-        .detail-box {
-            position: sticky;
-            top: 20px;
-        }
+<section class="hero">
+    <p class="text-primary fw-bold mb-2">
+        CAMPUS ARENA · ACTIVE OPPORTUNITIES
+    </p>
+    <h1>Explore Open Competitions</h1>
+    <p class="muted">
+        Discover competitions and find teammates from different
+        faculties across Universitas Indonesia.
+    </p>
+</section>
 
-        .muted {
-            color: #888;
-            font-size: 13px;
-        }
-    </style>
-</head>
+<!-- FILTER -->
+<section class="filter-box mb-3">
+    <form method="GET" action="{{ url_for('posts.browse_posts') }}">
 
-<body>
-
-<!-- NAVBAR -->
-<nav class="navbar d-flex justify-content-between">
-    <div class="brand">✦ TemuTim</div>
-    <div class="d-flex gap-4 align-items-center">
-        <span>Explore</span>
-        <span>My Team</span>
-        <span>Profile</span>
-    </div>
-</nav>
-
-<div class="container">
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <p class="text-primary fw-bold mb-2">CAMPUS ARENA · ACTIVE OPPORTUNITIES</p>
-        <h1>Explore Open Competitions</h1>
-        <p class="muted">
-            Discover competitions and find teammates from different
-            faculties across Universitas Indonesia.
-        </p>
-    </section>
-
-    <!-- SEARCH -->
-    <section class="filter-box mb-3">
-        <input type="text" id="searchInput"
-               class="form-control mb-3"
-               placeholder="Search competitions by name, organizer, or skill...">
+        <input
+            type="text"
+            name="q"
+            class="form-control mb-3"
+            placeholder="Search competitions by name, organizer, or description..."
+            value="{{ keyword }}"
+        >
 
         <div class="row g-3">
+
             <div class="col-md-4">
                 <label class="fw-bold mb-2">Category</label>
-                <select id="categoryFilter" class="form-select">
+                <select name="category" class="form-select">
                     <option value="">All Categories</option>
-                    <option value="Hackathon">Hackathon</option>
-                    <option value="Business Case">Business Case</option>
-                    <option value="Scientific Paper">Scientific Paper</option>
-                    <option value="Other">Other</option>
+                    {% for item in categories %}
+                    <option value="{{ item }}"
+                        {% if selected_category == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+                    {% endfor %}
                 </select>
             </div>
 
             <div class="col-md-4">
                 <label class="fw-bold mb-2">Faculty</label>
-                <select id="facultyFilter" class="form-select">
+                <select name="faculty" class="form-select">
                     <option value="">All Faculties</option>
-                    <option value="Fasilkom">Fasilkom</option>
-                    <option value="FK">FK</option>
-                    <option value="FKM">FKM</option>
-                    <option value="FEB">FEB</option>
-                    <option value="FT">FT</option>
+                    {% for item in faculties %}
+                    <option value="{{ item }}"
+                        {% if selected_faculty == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+                    {% endfor %}
                 </select>
             </div>
 
             <div class="col-md-4">
                 <label class="fw-bold mb-2">Skill</label>
-                <input type="text" id="skillFilter"
-                       class="form-control"
-                       placeholder="e.g. Python">
+                <select name="skill" class="form-select">
+                    <option value="">All Skills</option>
+                    {% for skill in skills %}
+                    <option value="{{ skill.id }}"
+                        {% if selected_skill|string == skill.id|string %}selected{% endif %}>
+                        {{ skill.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="form-check">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="upcoming"
+                    value="1"
+                    id="upcoming"
+                    {% if upcoming %}checked{% endif %}
+                >
+                <label class="form-check-label" for="upcoming">
+                    Upcoming deadlines only
+                </label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('posts.browse_posts') }}"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+                <button type="submit" class="btn btn-purple">
+                    Apply Filters
+                </button>
             </div>
         </div>
-    </section>
 
-    <!-- COMPETITION LIST -->
-    <div class="row mt-4">
+    </form>
+</section>
 
-        <div class="col-lg-7">
-            <h5 class="fw-bold mb-3">
-                Available Opportunities
-                <span class="muted" id="resultCount"></span>
+<!-- POST LIST -->
+<div class="row mt-4">
+    <div class="col-lg-8">
+
+        <h5 class="fw-bold mb-3">
+            Available Opportunities
+            <span class="muted">({{ posts|length }} matches)</span>
+        </h5>
+
+        {% for post in posts %}
+        <div class="post-card">
+
+            <span class="tag">{{ post.category }}</span>
+
+            {% if post.wanted_faculties %}
+                {% for faculty in post.wanted_faculties.split(',') %}
+                    <span class="tag">{{ faculty.strip() }}</span>
+                {% endfor %}
+            {% else %}
+                <span class="tag">All Faculties</span>
+            {% endif %}
+
+            <h5 class="fw-bold mt-3">
+                {{ post.competition_name }}
             </h5>
 
-            <div id="postList">
+            <p class="muted">
+                Organizer:
+                {{ post.organizer or "Not specified" }}
+            </p>
 
-                <div class="post-card"
-                     data-category="Hackathon"
-                     data-faculty="Fasilkom"
-                     data-skills="python ui ux">
+            <p>{{ post.description }}</p>
 
-                    <span class="tag">Hackathon</span>
-                    <span class="tag">Fasilkom</span>
-
-                    <h5 class="fw-bold mt-3">Smart City Hackathon</h5>
-
-                    <p class="muted">Organizer: Universitas Indonesia</p>
-
-                    <p>
-                        Looking for passionate teammates to develop
-                        an innovative smart city solution.
-                    </p>
-
-                    <div>
-                        <span class="tag">Python</span>
-                        <span class="tag">UI/UX</span>
-                    </div>
-
-                    <hr>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="muted">2 positions available</span>
-                        <button class="btn btn-purple btn-sm"
-                                onclick="showDetail(event, 'Smart City Hackathon')">
-                            View Details
-                        </button>
-                    </div>
-                </div>
-
-                <div class="post-card"
-                     data-category="Business Case"
-                     data-faculty="FEB"
-                     data-skills="business strategy marketing">
-
-                    <span class="tag">Business Case</span>
-                    <span class="tag">FEB</span>
-
-                    <h5 class="fw-bold mt-3">National Business Case Competition</h5>
-
-                    <p class="muted">Organizer: Business Student Association</p>
-
-                    <p>
-                        Seeking teammates interested in business
-                        strategy and market research.
-                    </p>
-
-                    <div>
-                        <span class="tag">Business Strategy</span>
-                        <span class="tag">Marketing</span>
-                    </div>
-
-                    <hr>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="muted">3 positions available</span>
-                        <button class="btn btn-purple btn-sm"
-                                onclick="showDetail(event, 'National Business Case Competition')">
-                            View Details
-                        </button>
-                    </div>
-                </div>
-
-                <div class="post-card"
-                     data-category="Scientific Paper"
-                     data-faculty="FKM"
-                     data-skills="research public health writing">
-
-                    <span class="tag">Scientific Paper</span>
-                    <span class="tag">FKM</span>
-
-                    <h5 class="fw-bold mt-3">Health Innovation Challenge</h5>
-
-                    <p class="muted">Organizer: Faculty Research Community</p>
-
-                    <p>
-                        Looking for research-oriented students
-                        interested in public health innovation.
-                    </p>
-
-                    <div>
-                        <span class="tag">Research</span>
-                        <span class="tag">Public Health</span>
-                    </div>
-
-                    <hr>
-
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="muted">1 position available</span>
-                        <button class="btn btn-purple btn-sm"
-                                onclick="showDetail(event, 'Health Innovation Challenge')">
-                            View Details
-                        </button>
-                    </div>
-                </div>
-
+            <div>
+                {% for skill in post.wanted_skills %}
+                    <span class="tag">{{ skill.name }}</span>
+                {% else %}
+                    <span class="muted">No specific skills required</span>
+                {% endfor %}
             </div>
 
-            <p id="noResults" class="text-center muted d-none">
-                No competitions found. Try another filter.
+            <hr>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="muted">
+                    {{ post.slots_left() }} positions available
+                    · Deadline: {{ post.deadline.strftime('%d %b %Y') }}
+                </span>
+
+                <a href="{{ url_for('posts.post_detail', post_id=post.id) }}"
+                   class="btn btn-purple btn-sm">
+                    View Details
+                </a>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="post-card text-center">
+            <h5>No competitions found</h5>
+            <p class="muted">
+                Try changing your search or filters.
             </p>
         </div>
-
-        <!-- DETAIL PANEL -->
-        <div class="col-lg-5">
-            <div class="detail-box" id="detailPanel">
-                <h5 class="fw-bold">Competition Details</h5>
-                <p class="muted">
-                    Select a competition to see more information.
-                </p>
-            </div>
-        </div>
+        {% endfor %}
 
     </div>
 </div>
 
-<script>
-    const searchInput = document.getElementById("searchInput");
-    const categoryFilter = document.getElementById("categoryFilter");
-    const facultyFilter = document.getElementById("facultyFilter");
-    const skillFilter = document.getElementById("skillFilter");
-
-    const posts = document.querySelectorAll(".post-card");
-
-    function filterPosts() {
-        const keyword = searchInput.value.toLowerCase();
-        const category = categoryFilter.value.toLowerCase();
-        const faculty = facultyFilter.value.toLowerCase();
-        const skill = skillFilter.value.toLowerCase();
-
-        let count = 0;
-
-        posts.forEach(post => {
-            const content = post.innerText.toLowerCase();
-
-            const matchKeyword = content.includes(keyword);
-            const matchCategory =
-                !category || post.dataset.category.toLowerCase() === category;
-            const matchFaculty =
-                !faculty || post.dataset.faculty.toLowerCase() === faculty;
-            const matchSkill =
-                !skill || post.dataset.skills.toLowerCase().includes(skill);
-
-            const visible =
-                matchKeyword && matchCategory && matchFaculty && matchSkill;
-
-            post.style.display = visible ? "block" : "none";
-
-            if (visible) count++;
-        });
-
-        document.getElementById("resultCount").innerText =
-            "(" + count + " matches)";
-
-        document.getElementById("noResults").classList.toggle(
-            "d-none", count !== 0
-        );
-    }
-
-    searchInput.addEventListener("input", filterPosts);
-    categoryFilter.addEventListener("change", filterPosts);
-    facultyFilter.addEventListener("change", filterPosts);
-    skillFilter.addEventListener("input", filterPosts);
-
-    function showDetail(event, title) {
-        event.stopPropagation();
-
-        document.getElementById("detailPanel").innerHTML = `
-            <span class="tag">OPEN RECRUITMENT</span>
-            <h4 class="fw-bold mt-3">${title}</h4>
-            <p class="muted">Universitas Indonesia</p>
-            <hr>
-            <h6 class="fw-bold">About Competition</h6>
-            <p>Join this competition and collaborate with
-            students from different faculties.</p>
-            <h6 class="fw-bold mt-3">Recruitment Status</h6>
-            <p>Open for new teammates.</p>
-            <button class="btn btn-purple w-100" disabled>
-                Join Request (Coming Soon)
-            </button>
-            <p class="muted mt-2">
-                Join Request will be connected to the Join Request feature.
-            </p>
-        `;
-    }
-
-    filterPosts();
-</script>
-
-</body>
-</html>
+{% endblock %}
