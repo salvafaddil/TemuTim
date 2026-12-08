@@ -1,0 +1,186 @@
+
+{% extends "base.html" %}
+
+{% block title %}Competition Details | TemuTim{% endblock %}
+
+{% block head %}
+<style>
+    body {
+        background: #faf9ff;
+        color: #252333;
+    }
+
+    .detail-container {
+        max-width: 900px;
+        margin: 35px auto;
+    }
+
+    .detail-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+
+    .tag {
+        display: inline-block;
+        background: #f0eaff;
+        color: #6429d9;
+        border-radius: 20px;
+        padding: 6px 13px;
+        font-size: 13px;
+        margin: 3px;
+    }
+
+    .muted {
+        color: #888;
+    }
+
+    .section {
+        margin-top: 28px;
+    }
+
+    .section h5 {
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .btn-purple {
+        background: #6429d9;
+        color: white;
+        border-radius: 9px;
+        padding: 10px 20px;
+        text-decoration: none;
+        border: none;
+    }
+
+    .btn-purple:hover {
+        background: #4f1db5;
+        color: white;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<main class="detail-container">
+
+    <a href="{{ url_for('posts.browse_posts') }}"
+       class="text-decoration-none">
+        ← Back to Browse
+    </a>
+
+    <div class="detail-card mt-3">
+
+        <div class="mb-3">
+            <span class="tag">{{ post.category }}</span>
+
+            {% if post.status.value == 'open' %}
+                <span class="badge bg-success">Open</span>
+            {% else %}
+                <span class="badge bg-secondary">Closed</span>
+            {% endif %}
+        </div>
+
+        <h1 class="fw-bold">{{ post.competition_name }}</h1>
+
+        <p class="muted">
+            Organized by {{ post.organizer or "Not specified" }}
+        </p>
+
+        <div class="section">
+            <h5>Competition Description</h5>
+            <p>{{ post.description }}</p>
+        </div>
+
+        {% if post.info_link %}
+        <div class="section">
+            <h5>Competition Information</h5>
+            <a href="{{ post.info_link }}" target="_blank" rel="noopener noreferrer">
+                Visit Competition Website
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="section">
+            <h5>Registration Information</h5>
+
+            <p>
+                <strong>Registration Deadline:</strong>
+                {{ post.deadline.strftime('%d %B %Y') }}
+            </p>
+
+            <p>
+                <strong>Additional Members Needed:</strong>
+                {{ post.slots_left() }}
+            </p>
+        </div>
+
+        <div class="section">
+            <h5>Skills Needed</h5>
+
+            {% for skill in post.wanted_skills %}
+                <span class="tag">{{ skill.name }}</span>
+            {% else %}
+                <p class="muted">No specific skills required.</p>
+            {% endfor %}
+        </div>
+
+        <div class="section">
+            <h5>Preferred Faculties</h5>
+
+            {% if post.wanted_faculties %}
+                {% for faculty in post.wanted_faculties.split(',') %}
+                    <span class="tag">{{ faculty.strip() }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="muted">Open to all faculties.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h5>Posted By</h5>
+            <p>{{ post.owner.name }}</p>
+            {% if post.owner.faculty %}
+                <p class="muted">{{ post.owner.faculty }}</p>
+            {% endif %}
+        </div>
+
+        {% if post.owner_id == current_user.id %}
+        <div class="button-group">
+
+            <a href="{{ url_for('posts.edit_post', post_id=post.id) }}"
+               class="btn-purple">
+                Edit Post
+            </a>
+
+            {% if post.status.value == 'open' %}
+            <form method="POST"
+                  action="{{ url_for('posts.close_post', post_id=post.id) }}"
+                  onsubmit="return confirm('Are you sure you want to close this post?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="btn btn-outline-danger">
+                    Close Post
+                </button>
+            </form>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+    </div>
+</main>
+
+{% endblock %}
