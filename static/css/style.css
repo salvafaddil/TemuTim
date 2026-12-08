@@ -1,21 +1,169 @@
-/* Brand colors: replace these values with the ones from the Figma design. */
+
 :root {
-  --brand: #1f4e79;
-  --brand-light: #e8f0f8;
+  --purple: #7951d5;
+  --purple-dark: #50329c;
+  --purple-light: #e9ddff;
+  --lavender: #f7f3ff;
+  --text-dark: #30264a;
+  --text-muted: #817894;
 }
 
-body {
-  background-color: #f8f9fa;
+* {
+  font-family: "DM Sans", sans-serif;
 }
 
-.bg-brand {
-  background-color: var(--brand) !important;
+body.temutim-body {
+  color: var(--text-dark);
+  background:
+    radial-gradient(circle at 10% 10%, #e6d9ff 0, transparent 30%),
+    radial-gradient(circle at 90% 70%, #e8e0ff 0, transparent 28%),
+    linear-gradient(135deg, #faf8ff, #f1ebff);
 }
 
-a {
-  color: var(--brand);
+/* Navbar */
+
+.temutim-navbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 24px rgba(77, 49, 130, 0.06);
+  padding: 14px 0;
 }
 
-footer {
-  border-top: 1px solid #dee2e6;
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.brand-logo:hover {
+  color: var(--purple);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg, #a987f5, #7045c8);
+  box-shadow: 0 5px 14px rgba(121, 81, 213, 0.25);
+}
+
+.brand-highlight {
+  color: var(--purple);
+}
+
+.nav-links {
+  gap: 12px;
+}
+
+.navbar .nav-link {
+  color: #685d7d;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  color: var(--purple);
+}
+
+.profile-link {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(121, 81, 213, 0.08);
+}
+
+/* Buttons */
+
+.btn-purple {
+  color: white;
+  background: linear-gradient(135deg, #9872ed, #7045c8);
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 10px 20px;
+  box-shadow: 0 5px 14px rgba(121, 81, 213, 0.2);
+  transition: all 0.25s ease;
+}
+
+.btn-purple:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(121, 81, 213, 0.3);
+}
+
+/* Glass components */
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(75, 49, 126, 0.08);
+}
+
+.glass-alert {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+}
+
+/* Main content */
+
+.page-content {
+  min-height: 70vh;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--text-dark);
+  font-weight: 800;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Footer */
+
+.temutim-footer {
+  padding: 32px 0;
+  margin-top: 40px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.footer-brand {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--purple);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.temutim-footer small {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .nav-links {
+    gap: 0;
+    margin-top: 12px;
+  }
+
+  .navbar-nav .btn-purple {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
 }
