@@ -3,234 +3,230 @@
 
 {% block title %}Explore Competition | TemuTim{% endblock %}
 
-{% block head %}
-<style>
-    body {
-        background: #faf9ff;
-        color: #252333;
-    }
-
-    .hero {
-        background: linear-gradient(120deg, #eee5ff, #f8f4ff);
-        border-radius: 18px;
-        padding: 30px;
-        margin: 10px 0 20px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-        font-weight: bold;
-    }
-
-    .filter-box, .post-card {
-        background: white;
-        border: 1px solid #eee;
-        border-radius: 15px;
-        padding: 20px;
-    }
-
-    .post-card {
-        margin-bottom: 15px;
-        transition: 0.2s;
-    }
-
-    .post-card:hover {
-        border-color: #7139e5;
-        transform: translateY(-3px);
-    }
-
-    .tag {
-        display: inline-block;
-        background: #f0eaff;
-        color: #6429d9;
-        border-radius: 20px;
-        padding: 5px 12px;
-        font-size: 12px;
-        margin: 3px;
-    }
-
-    .btn-purple {
-        background: #6429d9;
-        color: white;
-        border-radius: 20px;
-        padding: 9px 20px;
-    }
-
-    .btn-purple:hover {
-        background: #4f1db5;
-        color: white;
-    }
-
-    .muted {
-        color: #888;
-        font-size: 13px;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
 
-<section class="hero">
-    <p class="text-primary fw-bold mb-2">
-        CAMPUS ARENA · ACTIVE OPPORTUNITIES
-    </p>
-    <h1>Explore Open Competitions</h1>
-    <p class="muted">
-        Discover competitions and find teammates from different
-        faculties across Universitas Indonesia.
-    </p>
-</section>
+<section class="browse-page">
+  <div class="container">
 
-<!-- FILTER -->
-<section class="filter-box mb-3">
-    <form method="GET" action="{{ url_for('posts.browse_posts') }}">
+    <!-- PAGE INTRO -->
+    <div class="browse-heading text-center">
+      <span class="section-label">CAMPUS ARENA · ACTIVE OPPORTUNITIES</span>
+      <h1>Find your next <span class="gradient-text">big opportunity.</span></h1>
+      <p>
+        Discover competitions, explore new possibilities,
+        and meet the teammates who share your ambition.
+      </p>
+    </div>
 
-        <input
+    <!-- SEARCH AND FILTER -->
+    <section class="filter-panel glass-panel">
+      <form method="GET" action="{{ url_for('posts.browse_posts') }}">
+
+        <label class="filter-heading">Find the right opportunity</label>
+
+        <div class="search-wrapper">
+          <span class="search-icon">⌕</span>
+          <input
             type="text"
             name="q"
-            class="form-control mb-3"
-            placeholder="Search competitions by name, organizer, or description..."
+            class="form-control search-input"
+            placeholder="Search competition, organizer, or keyword..."
             value="{{ keyword }}"
-        >
+          >
+          <button type="submit" class="btn btn-purple search-button">
+            Search
+          </button>
+        </div>
 
-        <div class="row g-3">
+        <div class="row g-3 mt-2">
 
-            <div class="col-md-4">
-                <label class="fw-bold mb-2">Category</label>
-                <select name="category" class="form-select">
-                    <option value="">All Categories</option>
-                    {% for item in categories %}
-                    <option value="{{ item }}"
-                        {% if selected_category == item %}selected{% endif %}>
-                        {{ item }}
-                    </option>
-                    {% endfor %}
-                </select>
-            </div>
+          <div class="col-md-4">
+            <label class="filter-label">Category</label>
+            <select name="category" class="form-select custom-select">
+              <option value="">All Categories</option>
+              {% for item in categories %}
+              <option value="{{ item }}"
+                {% if selected_category == item %}selected{% endif %}>
+                {{ item }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
 
-            <div class="col-md-4">
-                <label class="fw-bold mb-2">Faculty</label>
-                <select name="faculty" class="form-select">
-                    <option value="">All Faculties</option>
-                    {% for item in faculties %}
-                    <option value="{{ item }}"
-                        {% if selected_faculty == item %}selected{% endif %}>
-                        {{ item }}
-                    </option>
-                    {% endfor %}
-                </select>
-            </div>
+          <div class="col-md-4">
+            <label class="filter-label">Faculty</label>
+            <select name="faculty" class="form-select custom-select">
+              <option value="">All Faculties</option>
+              {% for item in faculties %}
+              <option value="{{ item }}"
+                {% if selected_faculty == item %}selected{% endif %}>
+                {{ item }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
 
-            <div class="col-md-4">
-                <label class="fw-bold mb-2">Skill</label>
-                <select name="skill" class="form-select">
-                    <option value="">All Skills</option>
-                    {% for skill in skills %}
-                    <option value="{{ skill.id }}"
-                        {% if selected_skill|string == skill.id|string %}selected{% endif %}>
-                        {{ skill.name }}
-                    </option>
-                    {% endfor %}
-                </select>
-            </div>
+          <div class="col-md-4">
+            <label class="filter-label">Required Skill</label>
+            <select name="skill" class="form-select custom-select">
+              <option value="">All Skills</option>
+              {% for skill in skills %}
+              <option value="{{ skill.id }}"
+                {% if selected_skill|string == skill.id|string %}selected{% endif %}>
+                {{ skill.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
 
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mt-3">
-            <div class="form-check">
-                <input
-                    class="form-check-input"
-                    type="checkbox"
-                    name="upcoming"
-                    value="1"
-                    id="upcoming"
-                    {% if upcoming %}checked{% endif %}
-                >
-                <label class="form-check-label" for="upcoming">
-                    Upcoming deadlines only
-                </label>
-            </div>
+        <div class="filter-bottom">
+          <label class="upcoming-option">
+            <input
+              type="checkbox"
+              name="upcoming"
+              value="1"
+              {% if upcoming %}checked{% endif %}
+            >
+            <span>Upcoming deadlines only</span>
+          </label>
 
-            <div class="d-flex gap-2">
-                <a href="{{ url_for('posts.browse_posts') }}"
-                   class="btn btn-outline-secondary">
-                    Reset
-                </a>
-                <button type="submit" class="btn btn-purple">
-                    Apply Filters
-                </button>
-            </div>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('posts.browse_posts') }}"
+               class="btn btn-reset">
+              Reset
+            </a>
+            <button type="submit" class="btn btn-purple">
+              Apply Filters →
+            </button>
+          </div>
         </div>
 
-    </form>
-</section>
+      </form>
+    </section>
 
-<!-- POST LIST -->
-<div class="row mt-4">
-    <div class="col-lg-8">
+    <!-- OPPORTUNITIES -->
+    <section class="opportunities-section">
 
-        <h5 class="fw-bold mb-3">
-            Available Opportunities
-            <span class="muted">({{ posts|length }} matches)</span>
-        </h5>
+      <div class="opportunities-heading">
+        <div>
+          <span class="section-label">EXPLORE & DISCOVER</span>
+          <h2>Available Opportunities</h2>
+          <p>Find a competition that matches your interests.</p>
+        </div>
+
+        <div class="result-count">
+          <strong>{{ posts|length }}</strong>
+          <span>opportunities found</span>
+        </div>
+      </div>
+
+      <div class="row g-4">
 
         {% for post in posts %}
-        <div class="post-card">
+        <div class="col-md-6 col-xl-4">
 
-            <span class="tag">{{ post.category }}</span>
+          <article class="opportunity-card">
 
-            {% if post.wanted_faculties %}
-                {% for faculty in post.wanted_faculties.split(',') %}
-                    <span class="tag">{{ faculty.strip() }}</span>
-                {% endfor %}
+            {% if 'business' in post.category|lower %}
+              <div class="opportunity-image">
+                <img src="{{ url_for('static', filename='images/business.jpg') }}"
+                     alt="Business competition">
+                <span class="image-category">BUSINESS</span>
+              </div>
+            {% elif 'design' in post.category|lower or 'art' in post.category|lower %}
+              <div class="opportunity-image">
+                <img src="{{ url_for('static', filename='images/design.jpg') }}"
+                     alt="Design competition">
+                <span class="image-category">CREATIVE</span>
+              </div>
+            {% elif 'technology' in post.category|lower or 'tech' in post.category|lower or 'science' in post.category|lower %}
+              <div class="opportunity-image">
+                <img src="{{ url_for('static', filename='images/technology.jpg') }}"
+                     alt="Technology competition">
+                <span class="image-category">TECHNOLOGY</span>
+              </div>
             {% else %}
-                <span class="tag">All Faculties</span>
+              <div class="opportunity-image">
+                <img src="{{ url_for('static', filename='images/general.jpg') }}"
+                     alt="Student competition">
+                <span class="image-category">COMPETITION</span>
+              </div>
             {% endif %}
 
-            <h5 class="fw-bold mt-3">
-                {{ post.competition_name }}
-            </h5>
+            <div class="opportunity-content">
 
-            <p class="muted">
-                Organizer:
-                {{ post.organizer or "Not specified" }}
-            </p>
-
-            <p>{{ post.description }}</p>
-
-            <div>
-                {% for skill in post.wanted_skills %}
-                    <span class="tag">{{ skill.name }}</span>
+              <div class="opportunity-tags">
+                <span class="category-tag">{{ post.category }}</span>
+                {% if post.wanted_faculties %}
+                  <span class="faculty-tag">
+                    {{ post.wanted_faculties.split(',')[0].strip() }}
+                    {% if ',' in post.wanted_faculties %}+ more{% endif %}
+                  </span>
                 {% else %}
-                    <span class="muted">No specific skills required</span>
+                  <span class="faculty-tag">All Faculties</span>
+                {% endif %}
+              </div>
+
+              <h3>{{ post.competition_name }}</h3>
+
+              <p class="organizer">
+                Organized by {{ post.organizer or "Not specified" }}
+              </p>
+
+              <p class="opportunity-description">
+                {{ post.description|truncate(115, true, '...') }}
+              </p>
+
+              <div class="skill-list">
+                {% for skill in post.wanted_skills[:3] %}
+                  <span>{{ skill.name }}</span>
+                {% else %}
+                  <span>No specific skills required</span>
                 {% endfor %}
+              </div>
+
+              <div class="opportunity-meta">
+                <div>
+                  <span class="meta-label">OPEN POSITIONS</span>
+                  <strong>{{ post.slots_left() }} members</strong>
+                </div>
+
+                <div class="deadline-info">
+                  <span class="meta-label">DEADLINE</span>
+                  <strong>{{ post.deadline.strftime('%d %b %Y') }}</strong>
+                </div>
+              </div>
+
+              <a href="{{ url_for('posts.post_detail', post_id=post.id) }}"
+                 class="btn btn-card-details">
+                View Opportunity <span>→</span>
+              </a>
+
             </div>
-
-            <hr>
-
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <span class="muted">
-                    {{ post.slots_left() }} positions available
-                    · Deadline: {{ post.deadline.strftime('%d %b %Y') }}
-                </span>
-
-                <a href="{{ url_for('posts.post_detail', post_id=post.id) }}"
-                   class="btn btn-purple btn-sm">
-                    View Details
-                </a>
-            </div>
+          </article>
 
         </div>
+
         {% else %}
-        <div class="post-card text-center">
-            <h5>No competitions found</h5>
-            <p class="muted">
-                Try changing your search or filters.
-            </p>
+        <div class="col-12">
+          <div class="empty-opportunities glass-panel text-center">
+            <div class="empty-icon">⌕</div>
+            <h3>No opportunities found</h3>
+            <p>Try changing your search keywords or filters.</p>
+            <a href="{{ url_for('posts.browse_posts') }}"
+               class="btn btn-purple">
+              Explore All Opportunities
+            </a>
+          </div>
         </div>
         {% endfor %}
 
-    </div>
-</div>
+      </div>
+    </section>
+
+  </div>
+</section>
 
 {% endblock %}
