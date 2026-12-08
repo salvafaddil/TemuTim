@@ -37,14 +37,3 @@ Each member builds their features end to end (page, route, and database query) i
 ## Wireframes
 
 The wireframes are drawn in Figma. Each member draws the pages of their own features, and the team agrees on colors and fonts together. The link to the Figma file will be added here.
-
-## Checkpoint Schedule
-
-| Checkpoint                                                      | Deadline         | Status      |
-| :-------------------------------------------------------------- | :--------------- | :---------- |
-| Project draft                                                   | 22 November 2026 | Complete    |
-| 0. Foundation: wireframes, models, deployed skeleton            | 23 November 2026 | Not started |
-| 1. Parallel feature work                                        | 24 November 2026 | Not started |
-| 2. Integration and cross-testing                                | 25 November 2026 | Not started |
-| 3. Final deployment, sample data, report, and presentation prep | 26 November 2026 | Not started |
-| Final submission                                                | 27 November 2026 | Not started |

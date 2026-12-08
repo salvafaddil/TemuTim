@@ -1,0 +1,21 @@
+/* Brand colors: replace these values with the ones from the Figma design. */
+:root {
+  --brand: #1f4e79;
+  --brand-light: #e8f0f8;
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+.bg-brand {
+  background-color: var(--brand) !important;
+}
+
+a {
+  color: var(--brand);
+}
+
+footer {
+  border-top: 1px solid #dee2e6;
+}

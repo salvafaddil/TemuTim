@@ -105,18 +105,7 @@ TemuTim is a competition teammate finder web application for Universitas Indones
 | :------------------------ | :------------------------------------------------------------------ | :--------------------------------------------- |
 | Salva Faddil Rinaldi      | [salvafaddil](https://github.com/salvafaddil)                       | Foundation, authentication, and profile        |
 | Iman Riza Wiramdhan       | [rizawiramdhan25-glitch](https://github.com/rizawiramdhan25-glitch) | Team posts, browse and filter, and sample data |
-| Keyla Batti Putri Anggoro | TBD                                                                 | Join requests, My Team, and landing page       |
-
-## Checkpoint Status
-
-| Checkpoint                                           | Deadline         | Status      |
-| :--------------------------------------------------- | :--------------- | :---------- |
-| Project draft                                        | 22 November 2026 | Complete    |
-| 0. Foundation: wireframes, models, deployed skeleton | 23 November 2026 | Not started |
-| 1. Parallel feature work                             | 24 December 2026 | Not started |
-| 2. Integration and cross-testing                     | 25 December 2026 | Not started |
-| 3. Final deployment, report, and presentation prep   | 26 December 2026 | Not started |
-| Final submission                                     | 10 December 2026 | Not started |
+| Keyla Batti Putri Anggoro | [keyb22](https://github.com/keyb22)                                 | Join requests, My Team, and landing page       |
 
 ## Local Development
 

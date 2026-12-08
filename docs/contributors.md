@@ -16,7 +16,7 @@ GitHub builds the **Contributors** list on the repository home page from commit 
 | :------------------------ | :------------------------ | :--------------------------------------------- |
 | Salva Faddil Rinaldi      | `@salvafaddil`            | Foundation, authentication, and profile        |
 | Iman Riza Wiramdhan       | `@rizawiramdhan25-glitch` | Team posts, browse and filter, and sample data |
-| Keyla Batti Putri Anggoro | TBD                       | Join requests, My Team, and landing page       |
+| Keyla Batti Putri Anggoro | `@keyb22`                 | Join requests, My Team, and landing page       |
 
 ## Configure Commit Identity
 
@@ -29,7 +29,4 @@ git config user.email "<id>+<username>@users.noreply.github.com"
 
 Run `git config user.email` to check the result before the first commit. Every member must do this on every computer they use, because the setting applies to one clone only.
 
-Earlier commits keep their original author email. To attribute earlier commits to an account, rewrite the author field and force-push the branch after coordinating with the team.
-
-(Keyla Batti Putri Anggoro's GitHub account: TBD.)
-
+Earlier commits keep their original author email. To attribute earlier commits to an account, rewrite the author field and force-push the branch after coordinating with the team
