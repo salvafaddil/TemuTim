@@ -19,72 +19,130 @@
 
 <body class="temutim-body d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-lg temutim-navbar sticky-top">
-  <div class="container">
-    <a class="navbar-brand brand-logo" href="/">
-      <svg class="brand-symbol" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 25C8 16.5 14.5 10 22 10C27 10 31 13 33 17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-        <path d="M40 23C40 31.5 33.5 38 26 38C21 38 17 35 15 31" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="17" cy="18" r="4" fill="#A78BFA"/>
-        <circle cx="31" cy="30" r="4" fill="#A78BFA"/>
-        <path d="M17 18L31 30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <span>Temu<span class="brand-highlight">Tim</span></span>
-    </a>
+  <!-- Decorative background -->
+  <div class="ambient-background" aria-hidden="true">
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb orb-three"></div>
+  </div>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#mainNav" aria-controls="mainNav"
-            aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg temutim-navbar sticky-top">
+    <div class="container">
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      {% if current_user.is_authenticated %}
-      <ul class="navbar-nav mx-auto nav-links">
-        <li class="nav-item"><a class="nav-link" href="/posts">Explore</a></li>
-        <li class="nav-item"><a class="nav-link" href="/posts/new">Create Post</a></li>
-      </ul>
+      <a class="navbar-brand brand-logo" href="/">
+        <span class="brand-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="15" r="7" fill="currentColor"/>
+            <circle cx="32" cy="18" r="6" fill="#C4A7FF"/>
+            <path d="M5 37C5 28 10 23 18 23C26 23 29 28 29 37" fill="currentColor"/>
+            <path d="M27 27C29 24 32 23 35 24C41 25 44 30 44 37H31" fill="#C4A7FF"/>
+          </svg>
+        </span>
+        <span>Temu<span class="brand-highlight">Tim.</span></span>
+      </a>
 
-      <div class="navbar-nav align-items-lg-center gap-lg-2">
-        <a class="nav-link profile-link" href="/profile/{{ current_user.id }}">
-          {{ current_user.name }}
-        </a>
-        <a class="btn btn-purple btn-sm px-3" href="/logout">Logout</a>
+      <button class="navbar-toggler custom-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainNav"
+              aria-controls="mainNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+
+        {% if current_user.is_authenticated %}
+
+        <ul class="navbar-nav mx-auto nav-links">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/posts' %}active{% endif %}"
+               href="/posts">Explore</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/posts/new' %}active{% endif %}"
+               href="/posts/new">Create Post</a>
+          </li>
+        </ul>
+
+        <div class="navbar-nav align-items-lg-center gap-lg-3 account-nav">
+          <a class="nav-link profile-link"
+             href="/profile/{{ current_user.id }}">
+            <span class="profile-avatar">
+              {{ current_user.name[:1]|upper }}
+            </span>
+            <span>{{ current_user.name }}</span>
+          </a>
+
+          <a class="btn btn-purple btn-sm px-4" href="/logout">
+            Logout
+          </a>
+        </div>
+
+        {% else %}
+
+        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3 guest-nav">
+          <a class="nav-link" href="/login">Login</a>
+          <a class="btn btn-purple btn-sm px-4" href="/register">
+            Get Started <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        {% endif %}
+
       </div>
-      {% else %}
-      <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <a class="nav-link" href="/login">Login</a>
-        <a class="btn btn-purple btn-sm px-4" href="/register">Get Started</a>
-      </div>
-      {% endif %}
     </div>
-  </div>
-</nav>
+  </nav>
 
-<main class="page-content flex-grow-1">
-  <div class="container py-3">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for category, message in messages %}
-      <div class="alert alert-{{ category if category in ('success', 'danger', 'warning', 'info') else 'info' }} alert-dismissible fade show glass-alert" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  <!-- Main content -->
+  <main class="page-content flex-grow-1">
+
+    <div class="container py-3">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category if category in ('success', 'danger', 'warning', 'info') else 'info' }} alert-dismissible fade show glass-alert"
+               role="alert">
+
+            <span class="alert-indicator"></span>
+            {{ message }}
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="temutim-footer">
+    <div class="container">
+      <div class="footer-glass">
+        <div class="footer-brand">
+          Temu<span class="brand-highlight">Tim.</span>
+        </div>
+
+        <p>Find your people. Build something great.</p>
+
+        <div class="footer-divider"></div>
+
+        <small>
+          DDP1 Final Project · Kelompok 1 | RAI | DDP-A
+        </small>
       </div>
-      {% endfor %}
-    {% endwith %}
-  </div>
+    </div>
+  </footer>
 
-  {% block content %}{% endblock %}
-</main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
 
-<footer class="temutim-footer">
-  <div class="container text-center">
-    <div class="footer-brand">TemuTim</div>
-    <p class="mb-1">Find your people. Build something great.</p>
-    <small>DDP1 Final Project · Kelompok 1 | RAI | DDP-A</small>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-{% block scripts %}{% endblock %}
 </body>
 </html>
